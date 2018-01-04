@@ -1,0 +1,75 @@
+### požadavky na hru:
+  - celkově k ovládání
+    - IntelliJ není dobré user API
+    - ideálně: spustitelná aplikace + config soubor se staty + uložená hra
+      - nic víc
+      - tj. na hraní vůbec není potřeba programátor 
+    - config soubor
+      - obsahuje co nejvíce proměnných - aby šly v průběhu hry měnit
+      - strukturovaně
+      - co by například config měl obsahovat: staty přidávané vylepšeními (eg CannonUpgrade pro Brigu: +2 canoons) nebo koeficienty nákladového prostoru
+      - co například nemusí obsahovat: velikost hrací plochy   
+  - UI
+    - animace
+      - animace mezi koly (přechod od jednoho kola ke druhému)
+        - vítáno; rozhodně není potřeba    
+        - max 10 sekund
+      - animace konkrétního souboje
+        - velmi navíc; rozhodně není potřeba
+        - možná by se ani nepoužilo
+    - zobrazení lodí
+      - spíš jen jednoduchý obrys, hezkost nedůležitá
+      - musí jít jasně odlišit:  tým (barva), typ lodi
+        - tip: typ lodi zobrazovat buď tvarem vlajky nebo odstínem barvy
+      - u lodi zobrazovat HP bar
+      - vizualizace rozšíření
+        - vítáno, ale není nutno
+        - asi graficky dost náročné (aby to bylo poznat a vypadalo dobře, když je to tak malé)
+    - výsledky akcí
+      - písemně / obrázkově
+      - chceme hned po vyhodnocení kola (nečekat na animace)
+      - nelze jen tako poznat, co je souboj a co není souboj
+      - vypsat výsledky výstřelů a transakcí v přístavu
+    - zadávání tahů
+      - tak, jak jsme ho s Gocim vymysleli (tj. kolem lodi se zobrazí možné tahy)
+      - zobrazovat jen ty tahy, které lze zadat
+        - vzhledem k rošířením/typu lodi, A TAKY vzhledem k již zadaným tahům
+        - když se někdo pokusí zadat neplatný tah, dostane chybu
+          - není potřeba detailně specifikovat, proč se tah nepovedlo zadat, stačí boolean
+        - pozor, i transakce v přístavu jsou akce (je jich potenciálně fakt hodně)
+      - volitelně: naimplementovat speciální mód, který umožní zadat libovolný (i jinak neplatný) tah
+    - hodiny
+      - někde v rohu
+      - nastavitelný odpočet mm:ss
+      - odpočet se spustí při startu nového tahu; nerestartuje se sám od sebe  
+    - aplikace celkově
+      - mapu budeme promítat na projektor, papírová mapa (skoro určitě) nebude
+      - org bude mít orgview: mapa + karty
+        - karty: týmy, lodi
+          - na každé kartě co nejvíc týmů / lodí, ideálně všechny najednou
+            - například ne pod sebou, ale Gridy vedle sebe
+          - zobrazené jen základní info o týmu/ lodi, zbytek pomocí akordeónu
+          - u lodi musí být na první pohled vizuálně poznat, zdali už má zadaný tah
+      - veřejné informace - staty týmů a lodí
+        - pro účastníky
+        - ideálně na třetím zobrazovacím zařízení (monitor, notebook) - aby to nekradlo místo mapě
+          - když to nepůjde, tak holt na projektoru vedle mapy
+   - vyhodnocování kol
+     - kolize: během vyhodnocování se neřeší (klidně víc lodí na jednom poli)
+   - backend:
+     - custom loď
+       - stačí umět vyrobit novou loď s ručně zadanými staty, nic víc
+       - nelze jí dokupovat rozšíření ani nic, lze jen zničit / opravit
+     - pořizovací náklady
+       - loď a vylepšení mají také pořizovací náklady: peníze + suroviny
+     - NPC lodě
+       - buď velmi jednoduchý program na řízení (například pluje po zadané trase)
+       - nebo ovládané orgem
+       - obvykle obchodní                     
+            
+### Bratr vyresi do soboty:
+ - kolize (kdyz 2 lode maji na  konci tahu skoncit na stejnem policku)
+ - mapa
+   - velikost
+   - pozadí (velký obrázek vs. pozadí per hexagon) (ne do soboty ale dlouhodobě)
+ - náčrt UI (verze orgoview)  
