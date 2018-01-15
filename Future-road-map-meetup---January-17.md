@@ -28,7 +28,7 @@
     - výsledky akcí
       - písemně / obrázkově
       - chceme hned po vyhodnocení kola (nečekat na animace)
-      - nelze jen tako poznat, co je souboj a co není souboj
+      - nelze jen tak poznat, co je souboj a co není souboj
       - vypsat výsledky výstřelů a transakcí v přístavu
     - zadávání tahů
       - tak, jak jsme ho s Gocim vymysleli (tj. kolem lodi se zobrazí možné tahy)
