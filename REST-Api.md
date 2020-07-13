@@ -10,3 +10,13 @@ export const endpoints = {
     boardTile: (coord: string) => `/board/tile/${coord}` // GET method, coord in format (x,y)
 }
 ```
+
+value of Action is the name of the JavaClass, e.g. `UpgradeShipViaRepayment`. There is one exception: CannonVolley has specific actions for left and right variants, i.e.:
+```
+LeftCannonsChainShotVolley,
+LeftCannonsHeavyBallVolley, 
+LeftCannonsSimpleVolley,
+RightCannonsChainShotVolley,
+RightCannonsHeavyBallVolley,
+RightCannonsSimpleVolley
+```
