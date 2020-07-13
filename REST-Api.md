@@ -1,7 +1,7 @@
 ```typescript
 export const endpoints = {
     game: "/game", // GET, vraci uplne ta stejna data jako kdyz se dava ulozit hru
-    shipDetail: (shipId: string, teamId: string) => `/team/${teamId}/ship/${shipId}`,
+    shipDetail: (shipId: string, teamId: string) => `shipDetail?ship=${shipId}&team=${teamId}`,
     planAction: (shipId: string, teamId: string, action: ShipAction) => `/team/${teamId}/ship/${shipId}/actions/${action}`, // POST method
     planAndEvaluateModificationTransaction: (shipId: string, teamId: string, action: Transaction) => `/team/${teamId}/ship/${shipId}/modification-transaction/${action}`, // POST method
     deleteAllActions: (shipId: string, teamId: string) => `/team/${teamId}/ship/${shipId}/actions`, // DELETE method
